@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: regear
+      POSTGRES_PASSWORD: regear
+      POSTGRES_DB: regear
+    ports:
+      - "5432:5432"
+    volumes:
+      - regear_pg:/var/lib/postgresql/data
+
+volumes:
+  regear_pg:
