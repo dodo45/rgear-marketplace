@@ -99,6 +99,15 @@ def create_reservation(
     Create or replay a reservation inside an open transaction.
     Returns (response, http_status).
     """
+    conn.execute(
+        """
+        INSERT INTO users (id, email, role)
+        VALUES (%(id)s, %(email)s, 'buyer')
+        ON CONFLICT (id) DO NOTHING
+        """,
+        {"id": buyer_id, "email": f"{buyer_id}@marketplace.regear.com"},
+    )
+
     existing = _fetch_by_idempotency_key(conn, idempotency_key)
     if existing is not None:
         if existing["buyer_id"] != buyer_id or existing["listing_id"] != listing_id:
